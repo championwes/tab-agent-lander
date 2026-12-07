@@ -273,24 +273,21 @@
 @media (max-width: 760px) { .wb-speakers { grid-template-columns: 1fr; } }
 .wb-speaker {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 18px;
+  grid-template-columns: 88px 1fr;
+  gap: 20px;
+  align-items: start;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
 }
 .wb-avatar {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  object-fit: cover;
+  background: var(--line);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line);
 }
 .wb-speaker h3 { margin: 0; font-size: 1.15rem; color: var(--ink); }
 .wb-speaker-role { margin: 2px 0 10px; color: var(--navy); font-weight: 600; font-size: 0.88rem; }
