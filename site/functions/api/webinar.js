@@ -6,9 +6,6 @@
  *   2. Emails the registrant their watch link.
  *   3. Emails the recruitment team a notification with every field.
  *
- * The form asks only for work email and insurance renewal timing (name, brokerage
- * and revenue get enriched later). The other fields are still accepted if sent.
- *
  * Env vars (Cloudflare Pages → Settings → Environment variables):
  *   WEBINAR_SHEET_URL     — Apps Script web-app URL (see scripts/webinar-google-sheet.gs)
  *   WEBINAR_SHEET_TOKEN   — shared secret; must match TOKEN in the Apps Script
@@ -46,7 +43,7 @@ export async function onRequestPost(context) {
     revenue: str(body.revenue),
     pageUrl: str(body.pageUrl),
   };
-  if (!reg.renewal || !isEmail(reg.email)) {
+  if (!reg.firstName || !reg.lastName || !reg.brokerage || !reg.renewal || !isEmail(reg.email)) {
     return json({ error: "missing required fields" }, 400);
   }
   const attribution = body.attribution && typeof body.attribution === "object" ? body.attribution : {};

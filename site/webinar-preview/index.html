@@ -95,7 +95,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Watch it before your renewal hits</h2>
       <p class="wb-form-sub">Free, instant access. We'll also email you the link.</p>
       <form id="webinar-form" novalidate data-preview="true" data-watch-url="/webinar-preview/watch/">
+        <div class="wb-row">
+          <div class="field"><label for="wb-first">First name</label><input type="text" id="wb-first" name="firstName" autocomplete="given-name" required /></div>
+          <div class="field"><label for="wb-last">Last name</label><input type="text" id="wb-last" name="lastName" autocomplete="family-name" required /></div>
+        </div>
         <div class="field"><label for="wb-email">Work email</label><input type="email" id="wb-email" name="email" autocomplete="email" required /></div>
+        <div class="field"><label for="wb-brokerage">Brokerage name</label><input type="text" id="wb-brokerage" name="brokerage" autocomplete="organization" required /></div>
+        <div class="wb-row">
+          <div class="field"><label for="wb-phone">Phone <span class="wb-opt">(optional)</span></label><input type="tel" id="wb-phone" name="phone" autocomplete="tel" /></div>
+          <div class="field"><label for="wb-mc">MC number <span class="wb-opt">(optional)</span></label><input type="text" id="wb-mc" name="mc" inputmode="numeric" /></div>
+        </div>
         <div class="field">
           <label for="wb-renewal">When does your insurance renew?</label>
           <select id="wb-renewal" name="renewal" class="select" required>
@@ -104,6 +113,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option>3 to 6 months</option>
             <option>6 to 12 months</option>
             <option>Not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wb-revenue">Annual brokerage revenue <span class="wb-opt">(optional)</span></label>
+          <select id="wb-revenue" name="revenue" class="select">
+            <option value="" selected>Prefer not to say</option>
+            <option>Under $1M</option>
+            <option>$1M to $5M</option>
+            <option>$5M to $10M</option>
+            <option>$10M to $20M</option>
+            <option>Over $20M</option>
           </select>
         </div>
         <!-- honeypot: real visitors never see or fill this -->

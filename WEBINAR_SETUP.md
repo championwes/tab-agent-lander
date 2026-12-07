@@ -3,10 +3,10 @@
 Pages: `growwithtab.com/webinar/` (registration) → `growwithtab.com/webinar/watch/` (video).
 Review copies live at `/webinar-preview/` and `/webinar-preview/watch/` until the client approves.
 
-- **Registration** asks only for work email and insurance renewal timing. Each one adds a row to the
-  "Webinar Registrations" tab of the recruitment team's Google Sheet, emails the registrant their
-  watch link, and emails the team (flagged when renewal is within 90 days). Name, brokerage and
-  revenue are left for enrichment.
+- **Registration** asks for name, work email, brokerage and insurance renewal timing (phone, MC number
+  and revenue optional). Each one adds a row to the "Webinar Registrations" tab of the recruitment
+  team's Google Sheet, emails the registrant their watch link, and emails the team (flagged when
+  renewal is within 90 days).
 - **"Talk to us"** buttons on both pages open a contact form (replaces the calendar link). Each
   request adds a row to the "Call Requests" tab and emails the team.
 
