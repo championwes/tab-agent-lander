@@ -1522,6 +1522,7 @@ h3 { font-size: 1.2rem; }
 }
 .footer strong { color: #fff; display: block; margin-bottom: 6px; }
 .footer span { display: block; line-height: 1.7; }
+.footer span span { display: inline; }
 .footer-links {
   display: flex;
   flex-direction: column;
