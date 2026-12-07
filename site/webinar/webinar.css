@@ -26,6 +26,17 @@
   margin: 14px 0 18px;
 }
 .wb-hero-copy h1 .accent { color: var(--cyan); }
+.wb-hero-warn {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  border-radius: 0 6px 6px 0;
+  color: #fff;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
 .wb-lede {
   font-size: 1.08rem;
   line-height: 1.6;
