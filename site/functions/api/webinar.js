@@ -47,16 +47,19 @@ export async function onRequestPost(context) {
     return json({ error: "missing required fields" }, 400);
   }
   const attribution = body.attribution && typeof body.attribution === "object" ? body.attribution : {};
+  // Review preview (/webinar-preview): send the confirmation so reviewers see it, but keep test
+  // signups out of the recruitment sheet and the team's inbox.
+  const preview = body.preview === true;
   const submittedAt = new Date().toISOString();
 
   const siteUrl = (env.SITE_URL || new URL(request.url).origin || DEFAULTS.SITE_URL).replace(/\/$/, "");
-  const watchUrl = `${siteUrl}/webinar/watch/`;
+  const watchUrl = `${siteUrl}/${preview ? "webinar-preview" : "webinar"}/watch/`;
   const fromEmail = env.FROM_EMAIL || DEFAULTS.FROM_EMAIL;
   const notifyTo = (env.WEBINAR_NOTIFY_EMAIL || env.NOTIFY_EMAIL || DEFAULTS.NOTIFY_EMAIL)
     .split(",").map((s) => s.trim()).filter(Boolean);
 
   // 1. Google Sheet row (column order matches the header row in the Apps Script)
-  const sheet = appendToSheet(env, {
+  const sheet = preview ? Promise.resolve({ ok: false, reason: "preview" }) : appendToSheet(env, {
     submittedAt,
     firstName: reg.firstName,
     lastName: reg.lastName,
@@ -73,7 +76,7 @@ export async function onRequestPost(context) {
   // 2. Registrant: their watch link
   const confirm = sendEmail(env, {
     to: reg.email,
-    subject: "Your webinar: broker liability and your options at renewal",
+    subject: `${preview ? "[Preview] " : ""}Your webinar: broker liability and your options at renewal`,
     replyTo: extractAddress(fromEmail),
     html: confirmHtml(reg, watchUrl, siteUrl),
   });
@@ -82,7 +85,7 @@ export async function onRequestPost(context) {
 
   // 3. Recruitment team notification (sent after the sheet write so it can report it)
   const hot = /90 days/i.test(reg.renewal);
-  const notify = sendEmail(env, {
+  const notify = preview ? Promise.resolve({ ok: true, skipped: "preview" }) : sendEmail(env, {
     to: notifyTo,
     subject: `${hot ? "[Renewal ≤90 days] " : ""}Webinar registration: ${reg.brokerage} (${reg.firstName} ${reg.lastName})`,
     replyTo: reg.email,
@@ -90,9 +93,9 @@ export async function onRequestPost(context) {
   });
 
   await Promise.allSettled([confirm, notify]);
-  console.log("WEBINAR_REG", JSON.stringify({ email: reg.email, brokerage: reg.brokerage, renewal: reg.renewal, sheet: sheetResult.ok }));
+  console.log("WEBINAR_REG", JSON.stringify({ preview, email: reg.email, brokerage: reg.brokerage, renewal: reg.renewal, sheet: sheetResult.ok }));
 
-  return json({ ok: true, watchUrl: "/webinar/watch/" });
+  return json({ ok: true, watchUrl: preview ? "/webinar-preview/watch/" : "/webinar/watch/" });
 }
 
 async function appendToSheet(env, row) {

@@ -4,7 +4,8 @@
    visitor to the watch page.
    ============================================ */
 
-const WATCH_URL = "/webinar/watch/";
+/* The review preview (/webinar-preview) marks its form data-preview="true": signups get the
+   confirmation email but skip the Google Sheet and team notification. */
 
 /* UTM + click IDs from the landing URL, so the recruitment team sees the source. */
 const ATTRIBUTION = (() => {
@@ -41,6 +42,8 @@ if (form) {
     }
 
     const data = Object.fromEntries(new FormData(form).entries());
+    const isPreview = form.dataset.preview === "true";
+    const watchUrl = form.dataset.watchUrl || "/webinar/watch/";
     const btn = form.querySelector("button[type=submit]");
     const label = btn.textContent;
     btn.textContent = "One moment…";
@@ -52,6 +55,7 @@ if (form) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          preview: isPreview,
           attribution: ATTRIBUTION,
           pageUrl: window.location.href,
           submittedAt: new Date().toISOString(),
@@ -65,10 +69,10 @@ if (form) {
 
       // Conversion signal for GTM / GA4 / LinkedIn (built on this event in GTM).
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "webinar_registration", form_id: "webinar-form" });
+      if (!isPreview) window.dataLayer.push({ event: "webinar_registration", form_id: "webinar-form" });
 
       // Give tags a moment to fire before leaving the page.
-      setTimeout(() => { window.location.href = WATCH_URL; }, 300);
+      setTimeout(() => { window.location.href = watchUrl; }, 300);
     } catch (err) {
       btn.textContent = label;
       btn.disabled = false;
