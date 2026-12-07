@@ -5,7 +5,6 @@
    ============================================ */
 
 const player = document.getElementById("wb-player");
-const jump = document.getElementById("wb-jump");
 const videoUrl = (player && player.dataset.videoUrl || "").trim();
 
 function youtubeId(url) {
@@ -21,7 +20,7 @@ let seek = null;   // (seconds) => void, set once a player is mounted
 
 function mount() {
   if (!player || !videoUrl) {
-    if (jump) jump.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    document.querySelectorAll("#wb-jump button[data-t], #wb-transcript button[data-t]").forEach((b) => { b.disabled = true; });
     return;
   }
   const yt = youtubeId(videoUrl);
@@ -55,14 +54,13 @@ function mount() {
 
 mount();
 
-if (jump) {
-  jump.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-t]");
-    if (!btn || !seek) return;
-    seek(Number(btn.dataset.t));
-    player.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
+/* Chapter list and transcript timestamps both jump the video. */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#wb-jump button[data-t], #wb-transcript button[data-t]");
+  if (!btn || !seek) return;
+  seek(Number(btn.dataset.t));
+  player.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 /* Personal touch for people who just registered on this device. */
 try {
@@ -70,15 +68,6 @@ try {
   const greet = document.getElementById("wb-greeting");
   if (reg && reg.firstName && greet) greet.textContent = `You're in, ${reg.firstName}. Enjoy the webinar.`;
 } catch { /* ignore */ }
-
-/* Booking clicks are a strong signal: let GTM count them. */
-const book = document.getElementById("wb-book");
-if (book) {
-  book.addEventListener("click", () => {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "webinar_book_call_click" });
-  });
-}
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();

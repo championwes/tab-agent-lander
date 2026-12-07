@@ -406,3 +406,118 @@
   letter-spacing: 0.02em;
   padding: 8px 16px;
 }
+
+/* ---------- The new risk ---------- */
+.wb-risk {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+  max-width: 1080px;
+}
+@media (max-width: 900px) { .wb-risk { grid-template-columns: 1fr; gap: 24px; } }
+.wb-risk-head h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+.wb-risk-head p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.wb-risk-list { list-style: none; margin: 0; padding: 0; }
+.wb-risk-list li {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.wb-risk-list li:first-child { border-top: none; padding-top: 4px; }
+.wb-risk-list strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+
+/* ---------- Four options ---------- */
+.wb-options--four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .wb-options--four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px)  { .wb-options--four { grid-template-columns: 1fr; } }
+
+/* ---------- Talk-to-us dialog ---------- */
+.wb-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 30px 28px 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+}
+.wb-dialog::backdrop { background: rgba(6, 32, 60, 0.6); }
+.wb-dialog h2 { margin: 0 0 4px; font-size: 1.4rem; color: var(--navy); padding-right: 28px; }
+.wb-dialog .field { margin-bottom: 14px; }
+.wb-dialog .field label { font-size: 0.85rem; margin-bottom: 6px; }
+.wb-dialog .form-note { margin: 12px 0 0; font-size: 0.82rem; color: var(--muted); text-align: center; }
+.wb-dialog textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  resize: vertical;
+}
+.wb-dialog textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.12);
+}
+.wb-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.wb-dialog-close:hover { color: var(--ink); }
+.wb-dialog-done p { color: var(--ink-2); margin: 8px 0 20px; }
+
+/* ---------- Transcript ---------- */
+.wb-transcript {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.wb-transcript summary {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+.wb-tx-body {
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 0 20px 8px;
+  border-top: 1px solid var(--line);
+}
+.wb-tx-note { margin: 14px 0 4px; font-size: 0.85rem; color: var(--muted); }
+.wb-tx-body h3 { margin: 22px 0 8px; font-size: 1rem; color: var(--ink); }
+.wb-tx-at { font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
+.wb-tx-body p { margin: 0 0 12px; color: var(--ink-2); font-size: 0.94rem; line-height: 1.6; }
+.wb-tx-body strong { color: var(--ink); }
+.wb-tx-time {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-right: 4px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+  cursor: pointer;
+}
+.wb-tx-time:hover { text-decoration: underline; }
+.wb-tx-time[disabled] { color: var(--muted); cursor: default; text-decoration: none; }

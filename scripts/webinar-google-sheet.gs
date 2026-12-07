@@ -8,14 +8,16 @@
  *   Copy the Web app URL into Cloudflare Pages as WEBINAR_SHEET_URL,
  *   and the same TOKEN as WEBINAR_SHEET_TOKEN.
  *
- * The site's /api/webinar function posts { token, row } here for every registration.
+ * The site posts { token, tab, row } here:
+ *   /api/webinar          -> tab "registrations" -> "Webinar Registrations" sheet
+ *   /api/webinar-contact  -> tab "contact"       -> "Call Requests" sheet
+ * Each sheet tab (with bold headers) is created on its first row.
  */
 
 const TOKEN = 'PASTE-THE-SAME-SECRET-YOU-SET-AS-WEBINAR_SHEET_TOKEN';
-const SHEET_NAME = 'Webinar Registrations';
 
 // Column headers and the field each one reads from the site's row.
-const COLUMNS = [
+const REGISTRATION_COLUMNS = [
   ['Registered (UTC)',   'submittedAt'],
   ['First name',         'firstName'],
   ['Last name',          'lastName'],
@@ -37,6 +39,30 @@ const COLUMNS = [
   ['Notes',              null],   // for the recruitment team
 ];
 
+const CONTACT_COLUMNS = [
+  ['Submitted (UTC)',    'submittedAt'],
+  ['Name',               'name'],
+  ['Email',              'email'],
+  ['Phone',              'phone'],
+  ['Brokerage',          'brokerage'],
+  ['Message',            'message'],
+  ['utm_source',         'utm_source'],
+  ['utm_medium',         'utm_medium'],
+  ['utm_campaign',       'utm_campaign'],
+  ['utm_content',        'utm_content'],
+  ['utm_term',           'utm_term'],
+  ['li_fat_id',          'li_fat_id'],
+  ['gclid',              'gclid'],
+  ['Page',               'pageUrl'],
+  ['Follow-up status',   null],
+  ['Notes',              null],
+];
+
+const TABS = {
+  registrations: { name: 'Webinar Registrations', columns: REGISTRATION_COLUMNS },
+  contact:       { name: 'Call Requests',         columns: CONTACT_COLUMNS },
+};
+
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
@@ -46,9 +72,10 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      const sheet = getSheet();
+      const tab = TABS[body.tab] || TABS.registrations;
+      const sheet = getSheet(tab);
       const r = body.row || {};
-      sheet.appendRow(COLUMNS.map(([, key]) => (key ? clean(r[key]) : '')));
+      sheet.appendRow(tab.columns.map(([, key]) => (key ? clean(r[key]) : '')));
     } finally {
       lock.releaseLock();
     }
@@ -63,13 +90,13 @@ function doGet() {
   return respond({ ok: true, message: 'TAB webinar sheet endpoint is running' });
 }
 
-function getSheet() {
+function getSheet(tab) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  const sheet = ss.getSheetByName(tab.name) || ss.insertSheet(tab.name);
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(COLUMNS.map(([header]) => header));
+    sheet.appendRow(tab.columns.map(([header]) => header));
     sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold').setBackground('#e8eef5');
+    sheet.getRange(1, 1, 1, tab.columns.length).setFontWeight('bold').setBackground('#e8eef5');
   }
   return sheet;
 }
