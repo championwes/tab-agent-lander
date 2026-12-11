@@ -521,3 +521,49 @@
 }
 .wb-tx-time:hover { text-decoration: underline; }
 .wb-tx-time[disabled] { color: var(--muted); cursor: default; text-decoration: none; }
+
+/* ---------- Photography ---------- */
+/* Full-bleed photo behind a dark section, with a navy wash so copy stays readable. */
+.wb-hero, .wb-photo-section { position: relative; overflow: hidden; }
+.wb-photo-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.wb-photo-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wb-photo-bg::after { content: ""; position: absolute; inset: 0; }
+.wb-hero .wb-photo-bg::after {
+  background: linear-gradient(90deg, rgba(6, 32, 60, 0.95) 0%, rgba(6, 32, 60, 0.86) 45%, rgba(6, 32, 60, 0.6) 100%);
+}
+.wb-photo-section .wb-photo-bg::after { background: rgba(6, 32, 60, 0.88); }
+.wb-hero > .container, .wb-photo-section > .container { position: relative; z-index: 1; }
+@media (max-width: 960px) {
+  .wb-hero .wb-photo-bg::after { background: rgba(6, 32, 60, 0.9); }
+}
+
+.wb-risk-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 26px;
+  border-radius: var(--radius);
+}
+@media (max-width: 900px) { .wb-risk-img { display: none; } }
+
+.wb-banner img {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 24vw, 300px);
+  object-fit: cover;
+  object-position: center 45%;
+  margin: -14px 0 28px;
+  border-radius: var(--radius);
+}
+
+/* Final CTA: let the photo show through more than the site default. */
+.wb-cta-photo .cta-bg img { opacity: 1; filter: none; }
+.wb-cta-photo::after {
+  background: linear-gradient(180deg, rgba(6, 32, 60, 0.78) 0%, rgba(6, 32, 60, 0.9) 100%);
+}
+
+/* Watch page: still image behind "video is being uploaded" */
+.wb-player-poster { position: absolute; inset: 0; }
+.wb-player-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wb-player-poster::after { content: ""; position: absolute; inset: 0; background: rgba(6, 32, 60, 0.6); }
+.wb-player-pending { z-index: 1; }

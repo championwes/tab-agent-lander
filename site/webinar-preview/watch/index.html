@@ -18,7 +18,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css?v=footer1" />
-<link rel="stylesheet" href="/webinar/webinar.css?v=6" />
+<link rel="stylesheet" href="/webinar/webinar.css?v=7" />
 
 <!-- LinkedIn Insight Tag -->
 <script type="text/javascript">
@@ -84,6 +84,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           into data-video-url below. Chapters become clickable once a link is set.
         -->
         <div class="wb-player" id="wb-player" data-video-url="">
+          <picture class="wb-player-poster" aria-hidden="true">
+            <source srcset="/webinar/img/watch-poster.webp" type="image/webp" />
+            <img src="/webinar/img/watch-poster.jpg" alt="" width="1280" height="720" />
+          </picture>
           <div class="wb-player-pending">
             <strong>The video is being uploaded.</strong>
             <span>Check your inbox; we'll send the link as soon as it's live.</span>
