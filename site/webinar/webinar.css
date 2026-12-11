@@ -410,9 +410,9 @@
 /* ---------- The new risk ---------- */
 .wb-risk {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 56px;
-  align-items: start;
+  align-items: stretch;
   max-width: 1080px;
 }
 @media (max-width: 900px) { .wb-risk { grid-template-columns: 1fr; gap: 24px; } }
@@ -423,14 +423,14 @@
   color: var(--ink);
 }
 .wb-risk-head p { margin: 0; color: var(--ink-2); line-height: 1.6; }
-.wb-risk-list { list-style: none; margin: 0; padding: 0; }
+.wb-risk-list { list-style: none; margin: 22px 0 0; padding: 0; }
 .wb-risk-list li {
   padding: 18px 0;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
   line-height: 1.55;
 }
-.wb-risk-list li:first-child { border-top: none; padding-top: 4px; }
+.wb-risk-list li:last-child { padding-bottom: 0; }
 .wb-risk-list strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
 
 /* ---------- Four options ---------- */
@@ -537,11 +537,15 @@
   .wb-hero .wb-photo-bg::after { background: rgba(6, 32, 60, 0.9); }
 }
 
+.wb-risk-img { position: relative; min-height: 360px; }
 .wb-risk-img img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  margin-top: 26px;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center;
   border-radius: var(--radius);
 }
 @media (max-width: 900px) { .wb-risk-img { display: none; } }
