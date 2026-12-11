@@ -556,14 +556,16 @@
   height: clamp(170px, 24vw, 300px);
   object-fit: cover;
   object-position: center 45%;
-  margin: -14px 0 28px;
+  margin: 0 0 32px;
   border-radius: var(--radius);
 }
+#options .section-head { margin-bottom: 32px; }
+#options .section-head p:last-child { margin-bottom: 0; }
 
 /* Final CTA: let the photo show through more than the site default. */
-.wb-cta-photo .cta-bg img { opacity: 1; filter: none; }
+.wb-cta-photo .cta-bg img { opacity: 1; filter: none; object-position: center 32%; }
 .wb-cta-photo::after {
-  background: linear-gradient(180deg, rgba(6, 32, 60, 0.78) 0%, rgba(6, 32, 60, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(6, 32, 60, 0.64) 0%, rgba(6, 32, 60, 0.86) 100%);
 }
 
 /* Watch page: still image behind "video is being uploaded" */
