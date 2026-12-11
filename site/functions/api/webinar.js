@@ -102,11 +102,11 @@ export async function onRequestPost(context) {
 function confirmHtml(reg, watchUrl, siteUrl) {
   return shell(`
     <p>${reg.firstName ? `Hi ${escapeHtml(reg.firstName)},` : "Hi there,"}</p>
-    <p>Thanks for registering. Here's your link to the full webinar, <strong>The Montgomery ruling, broker liability, and your three options at renewal</strong>, with Brian AuBuchon and Chad Allen of TAB:</p>
+    <p>Thanks for registering. Here's your link to the full webinar, <strong>The Montgomery ruling, broker liability, and your four options at renewal</strong>, with Brian AuBuchon and Chad Allen of TAB:</p>
     <p style="margin:26px 0;">
       <a href="${escapeHtml(watchUrl)}" style="display:inline-block;background:#0d3b66;color:#ffffff;font-weight:600;text-decoration:none;padding:14px 22px;border-radius:6px;">Watch the webinar (43 min)</a>
     </p>
-    <p>It covers what the Supreme Court's decision means for brokers, why liability premiums are climbing even for brokers with clean records, and an honest look at your options at renewal: close, consolidate, or join an agency.</p>
+    <p>It covers what the Supreme Court's decision means for brokers, why liability premiums are climbing even for brokers with clean records, and an honest look at your four options at renewal: pay the higher premium, close, consolidate, or join an agency.</p>
     <p>If your renewal is coming up and you'd like to see what your brokerage would look like as a TAB agency, keeping your customers and team under TAB's authority and insurance, just reply to this email, call us at 314-714-3408, or
       <a href="${escapeHtml(watchUrl)}#talk">ask our agency team to reach out</a>.
     </p>

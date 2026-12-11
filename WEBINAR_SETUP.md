@@ -64,7 +64,7 @@ Paste these into the YouTube description so the video gets chapters there too:
 18:41 Carrying less coverage
 20:36 Insurers declining to quote
 21:31 If your renewal is 90 days out
-22:42 Close, consolidate or join an agency
+22:42 Your four options at renewal
 25:25 If small brokerages disappear
 27:24 Operating as an agency with TAB
 29:07 What TAB's insurance covers
