@@ -396,7 +396,7 @@
 .wb-takeaways .wb-features { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 960px) { .wb-takeaways .wb-features { grid-template-columns: 1fr; } }
 
-/* ---------- Review-preview banner (/webinar-preview) ---------- */
+/* ---------- Review-preview banner ---------- */
 .wb-preview-banner {
   background: #b91c1c;
   color: #fff;

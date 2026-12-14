@@ -5,7 +5,7 @@
  *   1. Appends a row to the "Call Requests" tab of the recruitment Google Sheet.
  *   2. Emails the recruitment team (WEBINAR_NOTIFY_EMAIL → NOTIFY_EMAIL → default).
  *   3. Sends the requester a short confirmation.
- * Preview submissions (/webinar-preview) only send the confirmation.
+ * Preview submissions (data-preview on the form) only send the confirmation.
  */
 
 import { DEFAULTS, escapeHtml, json, sendEmail } from "./_lib.js";

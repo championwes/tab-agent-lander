@@ -1,0 +1,9 @@
+# Webinar pages live at /insurance-webinar/. Send older links there.
+/webinar-preview            /insurance-webinar/        301
+/webinar-preview/           /insurance-webinar/        301
+/webinar-preview/watch      /insurance-webinar/watch/  301
+/webinar-preview/watch/     /insurance-webinar/watch/  301
+/webinar                    /insurance-webinar/        301
+/webinar/                   /insurance-webinar/        301
+/webinar/watch              /insurance-webinar/watch/  301
+/webinar/watch/             /insurance-webinar/watch/  301

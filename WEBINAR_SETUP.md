@@ -1,7 +1,9 @@
 # Broker webinar: setup
 
-Pages: `growwithtab.com/webinar/` (registration) → `growwithtab.com/webinar/watch/` (video).
-Review copies live at `/webinar-preview/` and `/webinar-preview/watch/` until the client approves.
+Pages: `growwithtab.com/insurance-webinar/` (registration) → `growwithtab.com/insurance-webinar/watch/` (video).
+They run in review mode (banner, `noindex`, `data-preview` forms) until the client approves.
+Old links to `/webinar/` and `/webinar-preview/` redirect here (`site/_redirects`). Page assets (CSS, JS,
+images) stay in `site/webinar/`.
 
 - **Registration** asks for name, work email, brokerage and insurance renewal timing (phone, MC number
   and revenue optional). Each one adds a row to the "Webinar Registrations" tab of the recruitment
@@ -29,7 +31,7 @@ Two things go live only after you do them: the Google Sheet connection and the v
    - `WEBINAR_NOTIFY_EMAIL` = recruitment team emails, comma-separated (optional; defaults to NOTIFY_EMAIL).
      When the internal recruiter takes over from Mark, change it here; no code change needed.
 7. Redeploy (Deployments → latest → Retry deployment) so the variables take effect.
-8. Register yourself on `/webinar/` and send a "Talk to us" request. The "Webinar Registrations" and
+8. Register yourself on `/insurance-webinar/` and send a "Talk to us" request. The "Webinar Registrations" and
    "Call Requests" tabs appear with headers; the last two columns ("Follow-up status", "Notes") are for the team.
 
 If the Sheet is ever down or misconfigured, nothing is lost: the team notification emails have every
@@ -39,7 +41,7 @@ field and say "Google Sheet: NOT added".
 
 The 43-minute video is too large to host on Cloudflare Pages (25 MB file limit). Upload it to
 **YouTube** (public, so it's searchable there too), then put the link in `data-video-url` in
-`site/webinar/watch/index.html`:
+`site/insurance-webinar/watch/index.html`:
 
 ```html
 <div class="wb-player" id="wb-player" data-video-url="https://youtu.be/XXXXXXXXXXX">
@@ -89,10 +91,10 @@ Paste these into the YouTube description so the video gets chapters there too:
 
 ## 4. Going live (after client approval)
 
-- Move `site/webinar-preview/` back to `site/webinar/` (index + watch), remove the preview banner and
-  `data-preview="true"` on both forms, and point links back to `/webinar/`.
+- Remove the preview banner and `data-preview="true"` on both forms in `site/insurance-webinar/`.
 - Make the **watch page indexable** (remove `noindex`) so Google and AI assistants can read the
   transcript. Keep or drop `noindex` on the registration page as you prefer; add whichever pages are
   indexable to `sitemap.xml`.
 - Once the YouTube link is in, add `VideoObject` structured data to the watch page.
-- Purge the Cloudflare cache for `/webinar/`.
+- Add a menu link to `/insurance-webinar/` on the main page.
+- Purge the Cloudflare cache for `/insurance-webinar/`.

@@ -4,7 +4,7 @@
    visitor to the watch page.
    ============================================ */
 
-/* The review preview (/webinar-preview) marks its form data-preview="true": signups get the
+/* The review preview marks its form data-preview="true": signups get the
    confirmation email but skip the Google Sheet and team notification. */
 
 /* UTM + click IDs from the landing URL, so the recruitment team sees the source. */

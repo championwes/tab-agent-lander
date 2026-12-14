@@ -47,13 +47,13 @@ export async function onRequestPost(context) {
     return json({ error: "missing required fields" }, 400);
   }
   const attribution = body.attribution && typeof body.attribution === "object" ? body.attribution : {};
-  // Review preview (/webinar-preview): send the confirmation so reviewers see it, but keep test
+  // Review preview (data-preview on the form): send the confirmation so reviewers see it, but keep test
   // signups out of the recruitment sheet and the team's inbox.
   const preview = body.preview === true;
   const submittedAt = new Date().toISOString();
 
   const siteUrl = (env.SITE_URL || new URL(request.url).origin || DEFAULTS.SITE_URL).replace(/\/$/, "");
-  const watchPath = `/${preview ? "webinar-preview" : "webinar"}/watch/`;
+  const watchPath = "/insurance-webinar/watch/";
   const watchUrl = `${siteUrl}${watchPath}`;
   const fromEmail = env.FROM_EMAIL || DEFAULTS.FROM_EMAIL;
 
