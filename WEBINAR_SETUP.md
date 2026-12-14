@@ -39,7 +39,8 @@ field and say "Google Sheet: NOT added".
 
 ## 2. Add the video
 
-The 43-minute video is too large to host on Cloudflare Pages (25 MB file limit). Upload it to
+The 41-minute video is on YouTube: https://www.youtube.com/watch?v=56LNeGxvq_Y (set Dec 14). It's too large to
+host on Cloudflare Pages (25 MB file limit). If it's ever re-uploaded, upload it to
 **YouTube** (public, so it's searchable there too), then put the link in `data-video-url` in
 `site/insurance-webinar/watch/index.html`:
 
@@ -54,29 +55,29 @@ Paste these into the YouTube description so the video gets chapters there too:
 
 ```
 0:00 Intro
-1:32 Where Brian started
-4:24 The Montgomery ruling
-6:39 Before and after the ruling
-7:59 Broker, carrier and shipper all named
-9:52 The cost of being named in a suit
-11:43 Why rates are rising
-13:10 Temporary or the new normal?
-14:20 TAB's own renewal
-17:24 What small brokers are hearing
-18:41 Carrying less coverage
-20:36 Insurers declining to quote
-21:31 If your renewal is 90 days out
-22:42 Your four options at renewal
-25:25 If small brokerages disappear
-27:24 Operating as an agency with TAB
-29:07 What TAB's insurance covers
-30:53 What an agency owner keeps
-33:28 The commission split
-36:00 Off your plate on day one
-37:44 The Artur Express fleet
-38:53 How long the transition takes
-40:42 Six months later
-42:53 Close
+1:40 Where Brian started
+4:29 The Montgomery ruling
+6:45 Before and after the ruling
+8:02 Broker, carrier and shipper all named
+9:56 The cost of being named in a suit
+11:46 Why rates are rising
+13:13 Temporary or the new normal?
+14:05 TAB's own renewal
+17:08 What small brokers are hearing
+18:21 Carrying less coverage
+20:16 Insurers declining to quote
+21:11 If your renewal is 90 days out
+22:20 Your four options at renewal
+24:50 If small brokerages disappear
+26:46 Operating as an agency with TAB
+28:28 What TAB's insurance covers
+30:14 What an agency owner keeps
+32:40 The commission split
+35:15 Off your plate on day one
+37:00 The Artur Express fleet
+38:06 How long the transition takes
+39:43 Six months later
+40:52 Close
 ```
 
 ## 3. Tracking
