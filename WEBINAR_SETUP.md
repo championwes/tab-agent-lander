@@ -1,7 +1,7 @@
 # Broker webinar: setup
 
 Pages: `growwithtab.com/insurance-webinar/` (registration) → `growwithtab.com/insurance-webinar/watch/` (video).
-They run in review mode (banner, `noindex`, `data-preview` forms) until the client approves.
+Live since Dec 14, 2026: indexable, in the sitemap, linked from the main page's menu and footer.
 Old links to `/webinar/` and `/webinar-preview/` redirect here (`site/_redirects`). Page assets (CSS, JS,
 images) stay in `site/webinar/`.
 
@@ -90,12 +90,10 @@ Paste these into the YouTube description so the video gets chapters there too:
 - UTM parameters on the landing URL are saved to the Sheet and the notification emails.
 - Preview pages don't push the conversion events and don't write to the Sheet.
 
-## 4. Going live (after client approval)
+## 4. Going live (done Dec 14, 2026)
 
-- Remove the preview banner and `data-preview="true"` on both forms in `site/insurance-webinar/`.
-- Make the **watch page indexable** (remove `noindex`) so Google and AI assistants can read the
-  transcript. Keep or drop `noindex` on the registration page as you prefer; add whichever pages are
-  indexable to `sitemap.xml`.
-- Once the YouTube link is in, add `VideoObject` structured data to the watch page.
-- Add a menu link to `/insurance-webinar/` on the main page.
-- Purge the Cloudflare cache for `/insurance-webinar/`.
+- Preview banner and `data-preview="true"` removed from both pages; both pages are indexable with canonical
+  URLs, in `sitemap.xml`, and linked from the main page's menu and footer.
+- The watch page carries `VideoObject` structured data with all 24 chapters.
+- Still to do: connect the Google Sheet (section 1) and build GA4/LinkedIn conversions on the events in
+  section 3. Until the Sheet is connected, every lead arrives by email only.
